@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html>
+  <title>Peyton Musembi</title>
+
+  <head>
+    <style>
+      body {
+        background-image: 
+          linear-gradient(rgba(0, 0, 0, 0.7), rgba(0, 0, 0, 0.7)),
+          url(space_pic.jpg);
+        background-size: cover;
+        background-repeat: no-repeat;
+        background-position: center;
+        background-attachment: fixed;
+        color: white;
+      }
+
+      
+      .sidebar {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width : 200px;
+        height: 100vh;
+        padding-top: 30px;
+        box-sizing: border-box;
+      }  
+
+      .sidebar a {
+        display: block;
+        padding: 12px, 24px;
+        color: rgba(128, 0, 255); 
+        text-decoration: none;
+      }
+
+      .sidebar a:hover {
+       color: rgba(243,255,71);
+      }
+
+      .content {
+        margin-left: 150px;
+        margin-right: 150px;
+        padding: 20px 40px;
+        text-align: center;
+      }
+
+      h1 {
+        color: white;
+        text-align: center;
+      }
+
+      .project {
+        width: 264px;
+        text-align: center;
+      }
+
+      .project img {
+        width: 100%;
+        height: 192px;
+        object-fit: cover;
+      }
+
+      .project a {
+        color : white;
+        text-decoration: none;
+      }
+
+      .project-row {
+        --size:264px;
+        display: flex;
+        justify-content: center;
+        gap: 30px;
+        flex-wrap: wrap;
+        margin-top: 30px;
+      }
+    
+
+    </style>
+  </head>
+
+  <nav class = "sidebar">
+    <a href="index.html">Home</a>
+    <a href="projects.html">Projects/Research</a>
+    <a href="Peyton_Musembi_Resume.pdf"> Resume</a>
+  </nav>
+
+  <main class = "content">
+    <body>
+      <h1> Projects</h1>
+    </body>
+
+    <p>
+      I have done a lot of cool projects and research. Below are my three favorite ones as of now, soon there will be more!
+    </p>
+
+    <div class = "project-row">
+      <div class = "project">
+        <a href="projects/basedboost.html">
+          <img src="projects/basedboost.jpg" alt="basedboost">
+          <p>BasedBoost Music Visualizer</p>
+        </a>
+      </div>
+
+      <div class = "project">
+        <a href="projects/jwst.html">
+          <img src="projects/N159.jpg" alt ="YSO ID">
+          <p>Young Star Identification</p>
+        </a>
+      </div>
+
+      <div class = "project">
+        <a href="projects/stained_glass.html">
+          <img src="projects/Stained_Glass.jpeg" alt="stained glass">
+          <p>Stained Glass Sun and Moon</p>
+        </a>
+      </div>
+
+
+    </div>
+  </main>
+</html>

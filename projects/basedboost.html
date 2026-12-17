@@ -1,0 +1,155 @@
+
+<!DOCTYPE html>
+<html>
+  <title>Peyton Musembi</title>
+
+  <head>
+    <style>
+      body {
+        background-image: 
+          linear-gradient(rgba(0, 0, 0, 0.7), rgba(0, 0, 0, 0.7)),
+          url(../space_pic.jpg);
+        background-size: cover;
+        background-repeat: no-repeat;
+        background-position: center;
+        background-attachment: fixed;
+        color: white;
+      }
+
+      
+      .sidebar {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width : 200px;
+        height: 100vh;
+        padding-top: 30px;
+        box-sizing: border-box;
+      }  
+
+      .sidebar a {
+        display: block;
+        padding: 12px, 24px;
+        color: rgba(128, 0, 255); 
+        text-decoration: none;
+      }
+
+      .sidebar a:hover {
+       color: rgba(243,255,71);
+      }
+
+      .content {
+        margin-left: 150px;
+        margin-right: 150px;
+        padding: 20px 40px;
+        text-align: center;
+      }
+
+      h1 {
+        color: white;
+        text-align: center;
+      }
+
+      .big-image {
+        display: block;
+        width: 75%;
+        height:auto;
+        margin: 30px auto;
+      }
+
+      .med-image {
+        display: block;
+        width: 50%;
+        height:auto;
+        margin: 30px auto;
+      }
+
+      .sm-image {
+        display: block;
+        width: 25%;
+        height:auto;
+        margin: 30px auto;
+      }
+
+      .caption {
+      text-align: center;
+      }
+    </style>
+  </head>
+
+  <nav class = "sidebar">
+    <a href="../index.html">Home</a>
+    <a href="../projects.html">Projects/Research</a>
+    <a href="../Peyton_Musembi_Resume.pdf"> Resume</a>
+  </nav>
+
+  <main class = "content">
+    <body>
+      <h1>BasedBoost: A Frequency-Spectrum Visualizer and Audio Effects Unit</h1>
+    </body>
+
+    <p>
+      In the fall of 2026, for Digital Systems Laboratory 1 (6.205), me and my awesome friends James and Akpandu built a music/live audio frequency visualizer and
+      effects applier. At a high level, this system took in some audio input, either via audio cable from a computer or directly from a microphone, applied time domain effects,
+      converted to frequency domain via Fast Fourier Transform, applied frequency domain effects, displayed it on an HUB75 LED 64x64 display, converted BACK into the time domain
+      via inverse Fast Fourier Transform, and then output the audio on a speaker (damn thats a mouthful). The core of this was done on a XILINX FPGA, with a circuit board
+      interfacing between the FPGA PMOD and the microphone/I2S2 Audio Converter/HUB75 display. The time domain effects we implemented were Chorus, Bitcrush, Delay, and Reverb.
+      The frequency domain effects we implemented were High-Pass and Low-Pass.
+    </p>
+
+    <img class="med-image" src="BasedBoost/visualizer.jpg" alt="visualizer">
+    <p class="caption">Display of the Frequency Visualizer</p>
+
+
+    <p>
+      For this project, I was responsible for all of the frequency stuff. That means, I had to learn how to write a forward and inverse fft on hardware. I decided to model
+      my FFT on the one outlined in the paper this link hopefully will take you to if you copy and paste it (https://web.mit.edu/6.111/www/f2017/handouts/FFTtutorial121102.pdf).
+      It turns out that doing an FFT on hardware is not an easy task, but I managed to do it by utilizing a ping-pong ram bank model, where on each cycle of the 
+      FFT, it reads from one ram and writes to the other. With this, I had to keep track of the real and imaginary parts of the data (although the sound data
+      coming in is purely real, in freuqency space, the data has some phase, so we must account for the imaginary data). 
+
+    </p>
+
+    <img class="med-image" src="BasedBoost/five_sines.png" alt="sines">
+    <p class="caption">Simulated Test of the Forward FFT with Five Sine Waves</p>
+
+    <p>
+      I was also responsible for writing the frequency domain effects. This was considerably easier than writing the forward and inverse FFT
+      as since we already had the data in the frequency domain, all that was needed was to zero all frequencies corresponding to the cutoff (
+      making sure to maintain conjugate symmetry such that the inverse FFT doesn't explode the time domain data). 
+
+      After the data has gone through the high pass or low pass, it then gets output to the frequency display, while simultaneously getting sent through
+      the inverse FFT, where it is then ready to be heard by our wonderful ears.
+    </p>
+
+    <img class="med-image" src="BasedBoost/wiring.jpg" alt="wiring">
+    <p class="caption">Wiring of the Project</p>
+
+    <p>
+      There was also a bunch of fun circuitry with the project. Although James handled the vast majority of that, I still got to have a little fun at the end 
+      with him debugging the circuit and complaining about how shitty the EC makerspace oscilloscopes were to us.
+
+    </p>
+
+    <a href="BasedBoost/BasedBoosed_Report.pdf">Our Final Report :p</a>
+
+    <p>
+      Ultimately, this project was really fun. Admittedly, I was kinda dooming for the vast majority of it, but it all came out in the end really well. Through
+      writing an FFT on hardware, I can confidently say that I have a deep intuition of the FFT that I felt I was missing from my signals class (no shade to
+      6.003 it was still a fun class). Everything came together in the end, I got incredibly lucky that my forward and inverse FFT kinda just wokred, and that it worked
+      cleanly at that (there was no audible sound distortion from the forward/inverse FFT process).
+</p><p>
+      A funny anectdote that I think about with this project is how two nights before it was due, in the EC makerspace, we heard audio coming out of the thing
+      for the first time, but it sounded EXTREMELY distorted, like you could hardly make out the song. It turns out, that we had the audio input and audio output 
+      wires swapped on the breadboard, and that it was a miracle we were even hearing anything at all (we think it was interference from the wires). We didnt end up
+      figuring out that this was the bug until approximately 16 hours later, but I like to think that it was that interference that gave us the motivation to continue
+      to debug the circuit and figure out what the problem was, and I think that is cool.
+</p><p>
+      Anyways below is our block diagram, it is really long.
+    </p>
+
+    <img class="big-image" src="BasedBoost/Block_diagram.png" alt="block diagram">
+    <p class="caption">Project Block Diagram</p>
+
+  </main>
+</html>
