@@ -48,22 +48,130 @@
         color: white;
         text-align: center;
       }
+
+      .big-image {
+        display: block;
+        width: 75%;
+        height:auto;
+        margin: 30px auto;
+      }
+
+      .med-image {
+        display: block;
+        width: 50%;
+        height:auto;
+        margin: 30px auto;
+      }
+
+      .sm-image {
+        display: block;
+        width: 25%;
+        height:auto;
+        margin: 30px auto;
+      }
+
+      .image-row {
+        display: flex;
+        justify-content: center;
+        gap: 20px;
+        margin: 30px auto;
+        width: 75%;
+      }
+
+      .image-row img {
+        width: 100%;
+        height: auto;
+      }
+
+      .caption {
+        text-align: center;
+        color: rgba(154, 240, 255);
+        font-weight: bold;
+      }
     </style>
   </head>
 
   <nav class = "sidebar">
-    <a href="index.html">Home</a>
-    <a href="projects.html">Projects/Research</a>
-    <a href="Peyton_Musembi_Resume.pdf"> Resume</a>
+    <a href="../index.html">Home</a>
+    <a href="../projects.html">Projects/Research</a>
+    <a href="../Peyton_Musembi_Resume.pdf"> Resume</a>
   </nav>
 
   <main class = "content">
     <body>
-      <h1> Peyton Kyuli Musembi</h1>
+      <h1> Comparing Relativistic and Newtonian Dynamics by Measuring the Velocity and Momentum of High Speed Electrons</h1>
     </body>
 
     <p>
-      More to come soon but I need to make my poster first.
+      Relativistic Dynamics was the first experiment I did in JLab (Course Number: 8.13, Government Name: Experimental Physics 1), and the 
+      one that really opened my eyes to how cool experimental physics really is. The crux of the experiment is that theres
+      this massive sphere of coils, and by applying a current through the coils,
+      a really strong magnetic field is produced. By putting a radioactive source (Strontium 
+      90/Yttrium 90) in the sphere, electrons that are radiated get accelerated to relativistic speeds (.8c).
+      By having the electrons then pass through an electric field produced by two thin plates. 
+      From the electromagnetic force equation, if the speed of the electrons is just right, then the 
+      forces cancel, and the electron makes it through to the detector (otherwise the electron hits 
+      one of the plates and isn't detected). 
     </p>
+
+    
+    <img class="med-image" src="RelDyn/Apparatus.png" alt="Img Gone">
+    <p class="caption">Experimental Apparatus, Figure Taken from 8.13 Lab Guide.</p>
+
+    <p>
+      With this in mind, for a given magnetic field, the electric field essentially "selects"
+      the velocity of the electron that equalizes the force equation. With this, the value of beta (v/c)
+      can be found, and plotted as a function of magnetic field. In Newtonian Mechanics, we would expect 
+      a linear relation between B and beta, but in Relativistic Mechanics there is a lorentz factor (oooohhhh, ahhhhhh).
+    </p>
+
+    <p> 
+      So for this experiment, for a given magnetic field, me and my awesome lab partner Claire (Claire did
+      the same experiment but separate analysis) would measure over a range of electric fields and 
+      determine the total incident count for each one. The detector has some noise, so I would fit a gaussian to the data,
+      cut all data outside of 5 sigma, fit another gaussian to the cut data, and then take the incident count as all incidents
+      within 2 sigma.
+    </p>
+
+    
+    <div class = "image-row">
+      <img src = "RelDyn/Raw Data.png">
+
+      <img src = "RelDyn/Cut Data.png">
+    </div>
+
+    <p class = "caption">Raw vs Cut Data for 80 Gauss Magnetic field</p>
+
+    <p>
+      Once the incident count (and subsequently count rate) were determined, 
+      for a given magnetic field, they were plot as a function of voltage. From this plot,
+      a gaussian waas fit to the data to determine the peak voltage.
+    </p>
+
+    <img class = "med-image" src = "RelDyn/Count Rate.png">
+    <p class="caption">Count Rate vs Voltage for 80 gauss magnetic field. Dotted line
+    comes from raw data, solid line is cut data, purple bar is systematic uncertainty from
+    difference in analysis methods.</p>
+
+    <p>
+      With the peak voltage found for each magnetic field, we can find beta by beta = V/(Bd) (d 
+      is the separation distance of the plates), and then we can finally plot magnetic field vs beta, and finally 
+      see if Einstein was right about this whole relativity thing all along!
+    </p>
+
+    <img class = "big-image" src = "RelDyn/Final Plot.png">
+    <p class="caption">Beta vs Magnetic Field, BASK IN ALL ITS NON-NEWTONIAN GLORY!!!</p>
+
+
+    <p>
+      I mentioned this in the first paragraph, but this experiment was really
+      my first experinece in experimental physics at all, and it truly was transformative.
+      The process of being able to take my own data on an apparatus I can see with my own two eyes,
+      conduct analysis that is rooted in the physics knowledge ive learned in the classroom, and verify
+      a theory of physics as canonical as relativity brought me such a unique satasfaction.
+    </p>
+
+
+    <a href="RelDyn/Relativistic_Dynamics_Paper.pdf">read my report</a>
   </main>
 </html>

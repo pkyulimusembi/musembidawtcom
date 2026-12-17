@@ -48,22 +48,145 @@
         color: white;
         text-align: center;
       }
+
+      .big-image {
+        display: block;
+        width: 75%;
+        height:auto;
+        margin: 30px auto;
+      }
+
+      .med-image {
+        display: block;
+        width: 50%;
+        height:auto;
+        margin: 30px auto;
+      }
+
+      .sm-image {
+        display: block;
+        width: 25%;
+        height:auto;
+        margin: 30px auto;
+      }
+
+      .image-row {
+        display: flex;
+        justify-content: center;
+        gap: 20px;
+        margin: 30px auto;
+        width: 75%;
+      }
+
+      .image-row img {
+        width: 100%;
+        height: auto;
+      }
+
+      .caption {
+        text-align: center;
+        color: rgba(154, 240, 255);
+        font-weight: bold;
+      }
     </style>
   </head>
 
   <nav class = "sidebar">
-    <a href="index.html">Home</a>
-    <a href="projects.html">Projects/Research</a>
-    <a href="Peyton_Musembi_Resume.pdf"> Resume</a>
+    <a href="../index.html">Home</a>
+    <a href="../projects.html">Projects/Research</a>
+    <a href="../Peyton_Musembi_Resume.pdf"> Resume</a>
   </nav>
 
   <main class = "content">
     <body>
-      <h1> Peyton Kyuli Musembi</h1>
+      <h1> Measuring HPBW of Radio Telescope with Azimuth and Elevation Sun Scans</h1>
     </body>
 
     <p>
-      More to come soon but I need to make my poster first.
+      The second experiment me and Claire did in JLab (8.13) was with the radio telescope on building 54. You know that 
+      big golf ball thing on top of the green building? Yeah? Well that thing is a telescope, and it is a really cool telescope
+      at that (the biggest teaching telescope in the United States, it is a shame its subject to all that pesky noise in Boston). Claire's analysis was on 
+      mapping the spiral structure of the milky way and mine was on finding the Half-Power BeamWidth of the telescope and the brightness temperature of the Sun.
     </p>
+
+    
+    <p>
+
+    </p>
+
+    <p>
+      Because this telescope runs on Homebrew software, we had to SSH into the computer that runs the telescope to actually control it.
+      For this I had to learn some basic linux (btw), but after the first day we both got a hang of logging into the telescope and debugging any
+      issues that would happen. With this also, I would use stellarium to actually plan out the times of day that different parts of the milky way
+      would be visible, and then I would help Claire take data at those times.
+    </p>
+    
+    <div class = "image-row">
+      <img src = "21CM/User_Interface_1.png">
+
+      <img src = "21CM/User_Interface_2.png">
+    </div>
+
+    <p class = "caption">UI of the Telescope</p>
+
+    <p>
+      The data was taken by pointing the telescope offset by 15 degrees either azimuth or elevation 
+      from the sun, and scanning it to -15 degrees, spending one minute taking data at each degree.
+      Prior to data collection, the telescope was calibrated. This was done using a noise diode that 
+      inputs a known temperature into the signal chain, such that the telescope has a temperature reference
+      on the power of the photons it is observing. This is done such that the Temperature values the telescope
+      observes has real, physical meaning and isn't just some arbitrary number.
+    </p>  
+
+    <p>
+      The feed of the radio telescope records the right handed polarized and left handed polarized components of the photons it observes 
+      separately and sends them through the signal chain independently. Because of this, the data comes through in PSD0 and PSD1, 
+      where PSD stands for Power Spectral Density. Additionally, the telescope constantly takes Fast Fourier Transforms of the data, 
+      and in the analysis I did, I looked at the data in the frequency domain. There are approximately 50 FFTs (50 frequency pictures) 
+      per minute of data taken.
+    </p>
+
+    <img class = "med-image" src = "21CM/Freq_0_Offset.png">
+    <p class="caption">Dual polarized data in the frequency domain pointed directly at the sun</p>
+
+    <p>
+      With this done, for each offset angle in azimuth or elevation, I would average the polarizations for each
+      frequency bin in each spectrum to get the physical temperature of that bin, and then bin all of the frequency in all of the spectra 
+      into temperature bins. This gave me a function of count vs temperature for each azimuth and elevation angle.
+    </p>
+
+    <img class = "med-image" src = "21CM/SUN_LOOKING_AT.png">
+    <p class="caption">Count vs Temperature Bin while pointed directly at the sun</p>
+
+    <p>
+      A gaussian was plot over this data in order to determine the mean temperature of that specific measurement, and 
+      then that mean temperature value was plotted as a function of either azimuth or elevation offset. Additionally, to account for the geometrical 
+      offset associated with Azimuth at a given Elevation, the Azimuth angle was offset by Az * Cos(El).
+    </p>
+
+    <div class = "image-row">
+      <img src = "21CM/Azimuth_Scan.png">
+
+      <img src = "21CM/Elevation_scan.png">
+    </div>
+
+    <p class = "caption">Azimuth (Left) and Elevation (Right) scans of the sun</p>
+    <p>
+      With this done, the respective HPBW of the azimuth and elevation scans can be 
+      found with HPBW = sigma * sqrt(8 * ln2). From this, the effective HPBW of the telescope
+      is found by taking the square root of the product of the azimuth and elevation HPBWs.
+      I found that the Azimuth HPBW = 2.997 degrees and Elevation HPBW = 2.742 degrees, with the 
+      Effective HPBW = 2.866 degrees with a sigma of 0.040 degrees. This value I found is within 1 sigma 
+      of the known beamwidth of the telescope of 2.9 degrees.
+    </p>
+
+    <p>
+      This experiment was a lot of fun! At this point in my MIT career, I was 
+      relatively sure that I wanted to do astrophysics instrumentaiton, but this was 
+      really the first time I got my hands on a telescope, and I was glad that I got to 
+      do an experiment that was more deep in the weeds on the physics of the telescope 
+      itself!
+    </p>
+    <a href="21CM/21_CM_Paper-1.pdf">read my report</a>
   </main>
 </html>
