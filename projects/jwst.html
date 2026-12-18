@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html>
   <title>Peyton Musembi</title>
@@ -49,22 +48,216 @@
         color: white;
         text-align: center;
       }
+
+      .big-image {
+        display: block;
+        width: 75%;
+        height:auto;
+        margin: 30px auto;
+      }
+
+      .med-image {
+        display: block;
+        width: 50%;
+        height:auto;
+        margin: 30px auto;
+      }
+
+      .sm-image {
+        display: block;
+        width: 25%;
+        height:auto;
+        margin: 30px auto;
+      }
+
+      .image-row {
+        display: flex;
+        justify-content: center;
+        gap: 20px;
+        margin: 30px auto;
+        width: 75%;
+      }
+
+      .image-row img {
+        width: 100%;
+        height: auto;
+      }
+
+      .caption {
+        text-align: center;
+        color: rgba(154, 240, 255);
+        font-weight: bold;
+      }
     </style>
   </head>
 
   <nav class = "sidebar">
-    <a href="index.html">Home</a>
-    <a href="projects.html">Projects/Research</a>
-    <a href="Peyton_Musembi_Resume.pdf"> Resume</a>
+    <a href="../index.html">Home</a>
+    <a href="../projects.html">Projects/Research</a>
+    <a href="../Peyton_Musembi_Resume.pdf"> Resume</a>
   </nav>
 
   <main class = "content">
     <body>
-      <h1> Peyton Kyuli Musembi</h1>
+      <h1>Identification of Young Stellar Objects in the Large Magellanic Cloud and Planning of NIRSpec Follow Up</h1>
     </body>
 
     <p>
-      More to come soon but I need to make my poster first.
+      In the summer of 2026, I was a research intern at JPL where I worked under Margaret Meixner 
+      doing research on identifying Young Stellar Objects (YSOs) in the Large Magellanic Cloud (LMC). In particular 
+      I looked at the N79 and N159 regions of the LMC. Why the LMC you may ask? Well, the LMC is a star forming hub,
+      but importantly, it has metallicity similar to that the early universe (roughly 0.4 Z_sun), and therefore gives us
+      conditions similar to that of the first epoch of star formation!
     </p>
+   
+    <img class = "med-image" src = "YSO/LMC.png">
+    <p class="caption">N79 and N159 in the Large Magellanic Cloud (Image from NASA)</p>
+
+    <p>
+      Now what was I doing? Prior to starting the internship, there existed a catalog of James Webb Space Telescope (JWST) data on 
+      N79 and N159. The data was taken with the NIRCam (Near-Infrared Camera) and MIRI (Mid-Infrared Instrument) instruments on JWST,
+      which are both imaging instruments. The names don't lie to you, NIRCam is near infrared wavelength and MIRI is mid infrared wavelength. 
+      The good thing about imaging instruments is that you can take a lot of data with them (I had ~400,000
+      sources with data on them in N79 and N159 combined), the bad thing is that the spectrscopic data you get with them is only so detailed. 
+      My task over the summer was to identify YSOs of these ~400,000 stellar sources, and then to help plan a NIRSpec follow up observation 
+      of these YSOs (NIRSpec is the Near-Infrared Spectograph and is instrument that can provide more detailed spectroscopic data on stars).
+    </p>
+
+    <img class = "big-image" src = "YSO/MIRI Filters.png">
+    <p class="caption">JWST MIRI Filters (Image from JWST Documentation)</p>
+
+    <img class = "med-image" src = "YSO/NIRCam Filters.png">
+    <p class="caption">JWST NIRCam Filters (Image from JWST Documentation)</p>
+
+    <p>
+      The sources were in two different catalogs, one with NIRCam data, and the other with MIRI data. My first task was to match the two catalogs.
+      This was done with a mutual nearest neighbor method, where if a source in NIRCam and a source in MIRI are each others closest neighbor, they are 
+      the same source.
+    </p>
+
+    <img class = "med-image" src = "YSO/N79 Matching.png">
+    <p class="caption">Red is NIRCam source detections, blue is MIRI detections without match, yellow is sources where NIRCam and MIRI matched</p>
+
+    <p>
+      After matching, we have a more robust catalog that contains both the NIRCam and the MIRI data. Because we cannot SED fit to 400,000 goddamn sources, 
+      the next step is to identify YSO candidates using color cuts, and this can be done with Color Magnitude Diagrams (CMDs). You may have noticed from the
+      NIRCam and MIRI filters page that for the instruments, there are different bandpass filters that correspond to different wavelengths. On the data I have, I
+      have a magnitude for each of the filters (unless no magnitude is detected in which case it is zero). Because if a source is young, it is likely to be surrounded 
+      by a bunch of dust (embedded), that dust will cause the source to appear redder than it is, i.e. to make it look like there is an excess of infrared light. This means 
+      that we are looking to identify sources with infrared excess (did you see what I did there). When plotting a CMD, the Main Sequence (Main Sequence meaning oldhead stars (
+      stars that are done forming)), are usually identifyable by a central lobe or cluster, of which it usually peaks at the highest magnitude. Sources with IR excess are any sources
+      redder than that.
+    </p>
+
+    <img class = "med-image" src = "YSO/CMD.png">
+    <p class="caption">Main sequence sources and sources with infrared excess</p>
+
+    <p>
+      The plot above showcases the IR excess (red) and main sequence sources (green) in a CMD comparing the longest wavelength NIRCam and shortest wavelength MIRI filters.
+      However comma, there is a cluster of really blue shifted sources, and notably they only show up when making a CMD comparing NIRCam and MIRI filters. 
+      This was a really interesting problem, and one of my favorite parts of the internship was figuring out why this was happening. To solve this, I looked at an
+      individual MIRI dither, and then plot the MIRI sources on that dither, as showcased below.
+    </p>
+
+    <img class = "med-image" src = "YSO/Blue Sources N79.png">
+    <p class="caption">All sources mapped in MIRI dither</p>
+
+    <p>
+      With doing this, you will notice that there are sources outside of the actual imager, which is the gray shaded part on the right! THIS WAS THE PROBLEM WITH 
+      THE PHOTOMETRY! THERE WERE SOURCES OUTSIDE OF THE IMAGER! And this also explains why it only showed up on NIRCam-MIRI CMDs. If doing a MIRI-MIRI CMD, these 
+      sources all have a systematic shift so it would sort of correct itself and not be noticable. NIRCam photometry, however, notably doesn't have this systematic shift. 
+      This means that the systematic shift from the MIRI photometry would only be noticable when plotting a NIRCam-MIRI CMD! So cool right! I solved this by just removing 
+      the sources outside of the imager.
+    </p>
+
+    <p>
+      With this done, we are ready to do the color cuts. This was done by just eyeballing a rough cutoff with MS and IR excess sources. 8 NIRCam-NIRCam CMDs were considered 
+      and 6 NIRCam-MIRI or MIRI-MIRI CMDs were considered. A source was considered a YSO candidate if had IR excess in at least 5 NIRCam CMDs or at least 1 MIRI CMD (we 
+      are less strict with MIRI because if a source has IR excess in a MIRI CMD, it is likely to be embedded). Note that this is kinda handwavy/not very rigorus, but at this 
+      point in the analysis all we are doing is shortening the number of sources we have to consider such that the SED fitter, how we do more rigorus YSO identification, doesn't 
+      take like a month to run.
+    </p>
+
+
+    <div class = "image-row">
+      <img src = "YSO/NIRCam N79 Cuts.png">
+
+      <img src = "YSO/MIRI N79 Cuts.png">
+    </div>
+    <p class="caption">N79 CMDs for NIRCam and MIRI, red sources are main sequence, blue have IR excess</p>
+
+    <p>
+      Now after doing the color cuts, we are able to fit the photometry of the sources to Spectral Energy Distribution (SED) models. The sources were fit 
+      to the Robatille (2017) YSO models convolved to the JWST Filters by Richardson (2024). First the sources were fit to the most simple model, which is just 
+      a stellar blackbody model, or the profile of a Main Sequence star. Any source with a chi^2 < 15 to this model was identifyed as a Main Sequence source and removed
+      from consieration. Next, the sources were fit to the most robust models, the models of many different YSOs. Any source that had a chi^2 < 15 to any of these 
+      models was identified as a YSO. The plots below showcase sources with a good Main Sequence SED fit and a good YSO SED fit.
+    </p>
+
+
+    <div class = "image-row">
+      <img src = "YSO/Stellar SED.png">
+
+      <img src = "YSO/YSO SED.png">
+    </div>
+    <p class="caption">Source with a good stellar SED fit and source with a good YSO SED fit</p>
+
+    <p>
+      With this done, we have made our list of YSOs! HORRAY! Appreciate the plots below as they plot where the YSOs are located in the respective regions! (you may 
+      reckognize the N159 DS9 image).
+    </p>
+    
+    <div class = "image-row">
+      <img src = "YSO/N79 YSO TOPCAT.png">
+
+      <img src = "YSO/N79.png">
+    </div>
+    <p class="caption">N79 sources mapped in topcat and in DS9</p>
+
+    <div class = "image-row">
+      <img src = "YSO/N159 YSO TOPCAT.png">
+
+      <img src = "YSO/N159.png">
+    </div>
+    <p class="caption">N159 sources mapped in topcat and in DS9</p>
+
+    <p>
+      Now it is time to plan the observation. In planning the observation, I mostly helped with N159, and not as much with N79, so I will be 
+      focusing on N159 here. For N159, we decided to do two pointings, one focused on deeply embedded sources (class 1 sources/sources with water ICE features), 
+      and sources with disk structure (class 2 sources/sources with Paschen-alpha features). Prior to my internship, the postdoc I was working under (who helped 
+      a lot with the research over the summer) Nolan Habel had identified sources in N159 with water-ice features and sources with Paschen-alpha features. With this, 
+      and the data from the SED fitter, I was able to classify each of the YSOs.
+    </p>
+
+    <img class = "med-image" src = "YSO/CMD N159.png">
+    <p class="caption">Sources of different classifications mapped on CMD</p>
+
+    <p>
+      Once the YSOs were charictarized, weights were applied to each of them based on their classification and what pointing we were focusing on, and then the 
+      sources were put into the ole Astronomer's Proposal Tool (APT) to plan the observation. Using the G235M and G395M gratings, I was able to use the tool to plan 
+      the two pointings for N159. Some more details are in the plots below.
+    </p>
+
+    <div class = "image-row">
+      <img src = "YSO/N79 Disk.png">
+
+      <img src = "YSO/N79 Embedded.png">
+    </div>
+    <p class="caption">N159 Disk/PMS and Embedded NIRSpec observation plans</p>
+
+    <img class = "med-image" src = "YSO/Observation Stats.png">
+    <p class="caption">Table of sources observed for the two N159 pointings</p>
+
+    <p>
+      This internship was freaking awesome. This was my first real time doing observational astronomy, and the opportunity to work with data from JWST 
+      was so awesome. More than that, the opportunity to contribute to two JWST proposals was even more awesome! The research was so much fun and I found myself 
+      constantly applying concepts/research habits that I had learned in JLab, whether it be keeping a physics notebook, knowing how to code for physics, understanding 
+      uncertainty, or presenting my work. What I found most interesting was learning about all the little intricacies of JWST, and how that was impacting the data I was 
+      looking at (this was especially fun when figuring out that blu`eshifted bug/error that I touched on earlier). It really re-inforced to me that I want to work on the 
+      instrumentation of these things. Being at JPL was such a cool environment too, especially being able to talk to all the insanely cool astronomers day in and day out, I look back on 
+      the internship incredibly fondly. The research was a lot of fun, I can't wait to present it at AAS, duces!
+    </p>
+    
+    <a href="YSO/Final_Report.pdf">read my report</a>
   </main>
 </html>
